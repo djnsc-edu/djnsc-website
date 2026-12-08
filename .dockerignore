@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+*.log
+.env
+.env.*
+_workspace
+.vscode
+.claude
+.agents
+.codex-evidence
+.codegraph
+.vercel
+functions/node_modules
