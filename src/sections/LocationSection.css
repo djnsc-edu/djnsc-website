@@ -1,0 +1,26 @@
+.location {
+  background: linear-gradient(130deg, var(--color-brand) 0%, var(--color-accent) 70%, var(--color-secondary) 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.location__inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.location__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.location__map-box {
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+}

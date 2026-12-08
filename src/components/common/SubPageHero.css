@@ -1,0 +1,159 @@
+.subpage-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--header-h) + 56px) 24px 44px;
+  background: var(--color-surface);
+}
+
+.subpage-hero__content {
+  width: min(100%, 1400px);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.subpage-hero__eyebrow {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.subpage-hero h1 {
+  font-size: clamp(38px, 4.4vw, 58px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-brand);
+}
+
+.subpage-hero__tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--tab-count, 4), 1fr);
+  width: min(100%, 720px);
+  margin: 48px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--color-secondary);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.subpage-hero__tab {
+  display: grid;
+  min-height: 58px;
+  place-items: center;
+  border-right: 1px solid var(--color-secondary);
+  color: var(--color-text-muted);
+  font-size: 17px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease;
+}
+
+.subpage-hero__tab:last-child {
+  border-right: 0;
+}
+
+.subpage-hero__tab:hover {
+  background: var(--color-bg);
+  color: var(--color-brand);
+}
+
+.subpage-hero__tab--active {
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+.subpage-hero__tab--active:hover {
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+/* ── Breadcrumb ── */
+.subpage-breadcrumb {
+  border-bottom: 1px solid var(--color-bg);
+  background: var(--color-surface);
+}
+
+.subpage-breadcrumb__inner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 1400px);
+  min-height: 66px;
+  margin: 0 auto;
+  padding: 0 24px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-xs);
+}
+
+.subpage-breadcrumb__inner svg {
+  color: var(--color-brand);
+  font-size: 16px;
+  flex-shrink: 0;
+  position: relative;
+  top: -1px;
+}
+
+.subpage-breadcrumb__chevron {
+  color: var(--color-secondary);
+}
+
+.subpage-breadcrumb__inner strong {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .subpage-hero {
+    padding: calc(var(--header-h) + 44px) 24px 36px;
+  }
+
+  .subpage-hero h1 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+
+  .subpage-hero__tabs {
+    margin-top: 44px;
+    width: min(100%, 640px);
+  }
+
+  .subpage-breadcrumb__inner {
+    min-height: 58px;
+    padding-left: 24px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .subpage-hero {
+    padding: calc(var(--header-h) + 44px) 20px 32px;
+  }
+
+  .subpage-hero h1 {
+    font-size: 36px;
+  }
+
+  .subpage-hero__tabs {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 36px;
+  }
+
+  .subpage-hero__tab {
+    font-size: 15px;
+  }
+
+  /* 2열 그리드에서 탭 수가 홀수면 마지막 탭이 전체 폭을 차지해 빈 칸 방지 */
+  .subpage-hero__tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* 둘째 줄부터 상단 구분선 */
+  .subpage-hero__tab:nth-child(n + 3) {
+    border-top: 1px solid var(--surface-effect-1);
+  }
+
+  .subpage-breadcrumb__inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

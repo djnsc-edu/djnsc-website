@@ -1,0 +1,105 @@
+.news-notice {
+  width: 100%;
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+}
+
+.news-notice__inner {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px var(--container-px);
+}
+
+/* 탭 바: 데스크탑 숨김 */
+.news-notice__tab-bar {
+  display: none;
+}
+
+/* 태블릿: 탭 형식 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .news-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .news-notice__tab-bar {
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 2px solid var(--border-brand);
+    padding: 0 24px;
+  }
+
+  .news-notice__tab {
+    flex: 1;
+    padding: 14px 0 12px;
+    font-size: 15px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .news-notice__tab--active {
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
+  }
+
+  .news-notice__inner {
+    flex-direction: column;
+    padding: 10px 24px 16px;
+  }
+
+  .news-notice-col--hidden-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .news-notice {
+    display: block;
+    padding: 14px 0 0;
+    background: var(--color-surface);
+  }
+
+  .news-notice__tab-bar {
+    display: flex;
+    border-bottom: 2px solid var(--border-brand);
+    margin: 0;
+  }
+
+  .news-notice__tab {
+    flex: 1;
+    padding: 2px 0 10px;
+    font-size: 18px;
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .news-notice__tab--active {
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
+  }
+
+  .news-notice__inner {
+    flex-direction: column;
+    padding: 0 20px 16px;
+  }
+
+  .news-notice-col--hidden-mobile {
+    display: none;
+  }
+}

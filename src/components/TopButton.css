@@ -1,0 +1,162 @@
+@keyframes topbtn-bounce {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-6px); }
+  70%       { transform: translateY(-2px); }
+}
+
+.top-button {
+  position: fixed;
+  /* 퀵메뉴(.fqm) 중심과 가로 정렬: fqm right 40 + (pill 91 − 버튼 60)/2 */
+  right: 55.5px;
+  bottom: 40px;
+  z-index: 200;
+
+  width: var(--topbtn-size);
+  height: var(--topbtn-size);
+  border-radius: 50%;
+  border: none;
+  background: var(--topbtn-bg);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: var(--topbtn-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    background var(--transition);
+}
+
+.top-button--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 바운스: 등장 트랜지션(0.3s) 후 시작 */
+.top-button--bounce {
+  animation: topbtn-bounce 2.4s ease-in-out 0.4s infinite;
+}
+
+.top-button:hover {
+  animation: topbtn-bounce 0.6s ease-in-out;
+}
+
+/* ── SVG 원형 프로그레스 ── */
+.top-button__progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.top-button__track {
+  fill: none;
+  stroke: var(--topbtn-track);
+  stroke-width: var(--topbtn-stroke);
+}
+
+.top-button__bar {
+  fill: none;
+  stroke: var(--topbtn-bar);
+  stroke-width: var(--topbtn-stroke);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* ── 화살표 아이콘 ── */
+.top-button__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--topbtn-icon);
+  transition: color var(--transition);
+}
+
+/* ── 호버 ── */
+.top-button:hover {
+  background: var(--topbtn-hover-bg);
+}
+
+.top-button:hover .top-button__icon {
+  color: var(--topbtn-hover-icon);
+}
+
+.top-button:hover .top-button__track {
+  stroke: var(--color-white-alpha-025);
+}
+
+.top-button:hover .top-button__bar {
+  stroke: var(--color-surface);
+}
+
+/* ── 프로그레스 완료: 원형 테두리 제거 ── */
+.top-button--complete .top-button__progress {
+  opacity: 0;
+}
+
+.top-button--complete {
+  background: var(--topbtn-hover-bg);
+}
+
+.top-button--complete .top-button__icon {
+  color: var(--topbtn-hover-icon);
+}
+
+/* ── Footer 진입 시 고대비 다크 스타일 (complete·hover보다 뒤에 위치해 우선 적용) ── */
+.top-button--dark,
+.top-button--dark:hover,
+.top-button--dark.top-button--complete {
+  background: var(--color-surface);
+  box-shadow: 0 4px 20px var(--color-neutral-alpha-035);
+}
+
+.top-button--dark .top-button__icon,
+.top-button--dark:hover .top-button__icon,
+.top-button--dark.top-button--complete .top-button__icon {
+  color: var(--color-brand);
+}
+
+.top-button--dark .top-button__track,
+.top-button--dark:hover .top-button__track {
+  stroke: var(--color-brand-alpha-015);
+}
+
+.top-button--dark .top-button__bar,
+.top-button--dark:hover .top-button__bar {
+  stroke: var(--color-brand);
+}
+
+.top-button--dark.top-button--complete .top-button__progress {
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-open .top-button {
+    display: none;
+  }
+
+  .top-button {
+    --topbtn-size: 46px;
+    right: 16px;
+    bottom: 99px;
+    z-index: 310;
+  }
+
+  .top-button__icon {
+    font-size: 18px;
+  }
+}

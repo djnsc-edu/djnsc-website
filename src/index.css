@@ -1,0 +1,328 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-secondary: #989CA6;
+  --color-text: #242328;
+  --color-on-dark-muted: #D9DADF;
+  /* ── Colors ── */
+  --color-brand: #750014;
+  --color-brand-mid: #989CA6;
+  --color-brand-light: #D9DADF;
+  --color-point: #750014;
+  --color-accent: #750014;
+  --color-accent-soft: rgba(117, 0, 20, 0.14);
+  --color-accent-soft-text: #750014;
+  --color-accent-dark: #750014;
+  --color-sky: #989CA6;
+  --color-bg: #FAF8F6;
+  --color-bg-subtle: #F5F2F0;
+  --color-bg-dark: #242328;
+  --color-surface: #ffffff;
+  --color-footer: var(--color-bg-dark);
+  --color-text-muted: #626773;
+  --color-text-sub: #51535B;
+  --color-surface-dim: rgba(255, 255, 255, 0.65);
+  --color-surface-faint: rgba(255, 255, 255, 0.35);
+  --border-color: #D9DADF;
+  --border-brand: rgba(117, 0, 20, 0.1);
+  --color-hover-gray: color-mix(in srgb, var(--color-secondary) 28%, var(--color-surface));
+
+  /* ── Typography ── */
+  --font-sans: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-label: 13px;
+  --font-xs: 18px;
+  --font-sm: 18px;
+  --font-base: 20px;
+  --font-md: 26px;
+  --font-lg: 30px;
+  --font-xl: 36px;
+  --font-2xl: 42px;
+  --about-values-icon-size: 52px;
+  --about-values-icon-font-size: 27px;
+  --about-values-title-font-size: 18px;
+  --about-values-body-font-size: 16px;
+  --fw-skiny: 100;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ── Layout ── */
+  --max-w: 1560px;
+  --header-h: 100px;
+  --section-py: 80px;
+  --container-px: 24px;
+
+  /* ── Shape ── */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* ── Shadow ── */
+  --shadow-sm: 0 1px 16px rgba(15, 23, 42, 0.08);
+  --shadow-primary: 0 4px 16px rgba(117, 0, 20, 0.3);
+
+  /* ── Transition ── */
+  --transition: 0.2s ease;
+
+  /* ── TopButton ── */
+  --topbtn-size: 60px;
+  --topbtn-stroke: 3px;
+  --topbtn-bg: rgba(255, 255, 255, 0.8);
+  --topbtn-track: rgba(117, 0, 20, 0.15);
+  --topbtn-bar: var(--color-brand);
+  --topbtn-icon: var(--color-brand);
+  --topbtn-hover-bg: var(--color-brand);
+  --topbtn-hover-icon: var(--color-surface);
+  --topbtn-shadow: 0 4px 20px rgba(117, 0, 20, 0.15);
+
+  /* ── Header ── */
+  --header-bg: rgba(255, 255, 255, 0.2);
+  --header-dropdown-bg: rgba(255, 255, 255, 0.2);
+  --header-blur: blur(12px);
+  --header-border: rgba(255, 255, 255, 0.3);
+
+  /* ── Glassmorphism ── */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-blur: blur(5px) saturate(104%);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.27);
+  --glass-radius: 10px;
+  --glass-shadow:
+    5px 8px 25px rgba(36, 35, 40, 0.38),
+    inset 0 3px 3px -1px rgba(255, 255, 255, 0.3),
+    inset -3px 0 3px -1px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 3px -1px rgba(255, 255, 255, 0.3),
+    inset 3px 0 3px -1px rgba(255, 255, 255, 0.3);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 18px; /* 데스크탑 본문 최소 크기 — 명시적으로 작게 지정한 라벨/뱃지/캡션은 예외 */
+  color: var(--color-brand);
+  background: var(--color-surface);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .mapbox__fallback strong {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* 모바일 하단 고정 퀵바(FloatingQuickMenu)가 마지막 콘텐츠를 가리지 않도록
+   퀵바가 표시되는 페이지(App.jsx에서 토글)에만 하단 여백 확보 */
+@media (max-width: 768px) {
+  body.has-quickbar {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  }
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+ul { list-style: none; }
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--container-px);
+}
+
+/* ── Glassmorphism ── */
+.glassmorphism {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--glass-radius);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Skeleton placeholder ── */
+.ph {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+}
+
+.ph--light {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.skeleton-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  border: 1px solid currentColor;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+}
+
+/* ── Scroll Snap ── */
+html {
+  scroll-snap-type: none;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* ── Tablet ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  html {
+    scroll-snap-type: none;
+  }
+
+  .snap-section {
+    scroll-snap-align: none;
+  }
+
+  :root {
+    --header-h: 80px;
+    --section-py: 64px;
+    --container-px: 24px;
+    --font-2xl: 36px;
+    --font-xl: 32px;
+    --font-lg: 26px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --section-py: 48px;
+    --about-values-icon-size: 46px;
+    --about-values-icon-font-size: 24px;
+    --about-values-title-font-size: 16px;
+    --about-values-body-font-size: 15px;
+  }
+
+  html {
+    scroll-snap-type: none;
+  }
+
+  .snap-section {
+    scroll-snap-align: none;
+  }
+
+  body {
+    overflow-x: hidden;
+    padding-bottom: 68px; /* 모바일 하단 퀵메뉴 높이 확보 */
+  }
+
+  /* AOS 전체 비활성화 */
+  [data-aos],
+  [data-aos].aos-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.skip-link { position: fixed; top: 8px; left: 16px; z-index: 10000; padding: 12px 24px; background: var(--color-surface); color: var(--color-brand); transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+#main-content { scroll-margin-top: var(--header-h); }
+#main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+}
+
+body { color: var(--color-text); line-height: 1.6; }
+
+:root {
+  --color-danger: #B42332;
+  --color-success: #0A7C42;
+  --color-success-bg: #F0FAF5;
+  --color-success-border: #B5DBC8;
+  --color-white-alpha-025: rgba(255, 255, 255, 0.25);
+  --color-neutral-alpha-035: rgba(0, 0, 0, 0.35);
+  --color-brand-alpha-015: rgba(117, 0, 20, 0.15);
+  --color-brand-alpha-01: rgba(117, 0, 20, 0.1);
+  --color-brand-alpha-025: rgba(117, 0, 20, 0.25);
+  --color-brand-alpha-022: rgba(117, 0, 20, 0.22);
+  --color-brand-alpha-03: rgba(117, 0, 20, 0.3);
+  --color-white-alpha-02: rgba(255, 255, 255, 0.2);
+  --color-brand-alpha-014: rgba(117, 0, 20, 0.14);
+  --color-neutral-alpha-085: rgba(0, 0, 0, 0.85);
+  --color-danger-alpha-018: rgba(180, 35, 50, 0.18);
+  --color-neutral-alpha-055: rgba(0, 0, 0, 0.55);
+  --color-neutral-alpha-08: rgba(0, 0, 0, 0.8);
+  --color-neutral-alpha-018: rgba(0, 0, 0, 0.18);
+}
+
+:root {
+  --surface-effect-1: rgba(255, 255, 255, 0.2);
+  --surface-effect-2: rgba(255, 255, 255, 0.3);
+  --surface-effect-3: rgba(36, 35, 40, 0.65);
+  --surface-effect-4: rgba(255, 255, 255, 0.1);
+  --surface-effect-5: rgba(255, 255, 255, 0.8);
+  --surface-effect-6: rgba(0, 0, 0, 0.1);
+  --surface-effect-7: rgba(255, 255, 255, 0.5);
+  --surface-effect-8: rgba(255, 255, 255, 0.88);
+  --surface-effect-9: rgba(255, 255, 255, 0.9);
+  --surface-effect-10: rgba(36, 35, 40, 0.08);
+  --surface-effect-11: rgba(36, 35, 40, 0.13);
+  --surface-effect-12: rgba(36, 35, 40, 0.4);
+  --surface-effect-13: rgba(36, 35, 40, 0.3);
+  --surface-effect-14: rgba(36, 35, 40, 0.18);
+  --surface-effect-15: rgba(0, 0, 0, 0.28);
+  --surface-effect-16: rgba(255, 255, 255, 0.22);
+  --surface-effect-17: rgba(255, 255, 255, 0.18);
+  --surface-effect-18: rgba(255, 255, 255, 0.75);
+  --surface-effect-19: rgba(255, 255, 255, 0.55);
+  --surface-effect-20: rgba(255, 255, 255, 0.25);
+  --surface-effect-21: rgba(255, 255, 255, 0.4);
+  --surface-effect-22: rgba(255, 255, 255, 0.85);
+  --surface-effect-23: rgba(255, 255, 255, 0.32);
+  --surface-effect-24: rgba(36, 35, 40, 0.07);
+  --surface-effect-25: rgba(36, 35, 40, 0.35);
+  --surface-effect-26: rgba(255, 255, 255, 0.08);
+  --surface-effect-27: rgba(255, 255, 255, 0.7);
+  --surface-effect-28: rgba(255, 255, 255, 0.6);
+  --surface-effect-29: rgba(255, 255, 255, 0.15);
+  --surface-effect-30: rgba(16, 16, 16, 0.4);
+  --surface-effect-31: rgba(36, 35, 40, 0.62);
+  --surface-effect-32: rgba(36, 35, 40, 0.6);
+  --surface-effect-33: rgba(22, 18, 18, 0.76);
+  --surface-effect-34: rgba(255, 255, 255, 0.86);
+  --surface-effect-35: rgba(36, 35, 40, 0.1);
+  --surface-effect-36: rgba(36, 35, 40, 0.84);
+  --surface-effect-37: rgba(255, 255, 255, 0.66);
+  --surface-effect-38: rgba(36, 35, 40, 0.72);
+  --surface-effect-39: rgba(36, 35, 40, 0.05);
+  --surface-effect-40: rgba(255, 255, 255, 0.65);
+  --surface-effect-41: rgba(255, 255, 255, 0.78);
+  --surface-effect-42: rgba(255, 255, 255, 0.58);
+  --surface-effect-43: rgba(255, 255, 255, 0.12);
+  --surface-effect-44: rgba(36, 35, 40, 0.04);
+  --surface-effect-45: rgba(36, 35, 40, 0.09);
+  --surface-effect-46: rgba(36, 35, 40, 0.12);
+  --surface-effect-47: rgba(217, 119, 6, 0.12);
+  --surface-effect-48: rgba(36, 35, 40, 0.34);
+  --surface-effect-49: rgba(36, 35, 40, 0.11);
+  --surface-effect-50: rgba(36, 35, 40, 0.06);
+  --surface-effect-51: rgba(255, 255, 255, 0.04);
+  --surface-effect-52: rgba(255, 255, 255, 0.62);
+  --surface-effect-53: rgba(201, 147, 10, 0.12);
+  --surface-effect-54: rgba(255, 255, 255, 0.68);
+  --surface-effect-55: rgba(0, 0, 0, 0.65);
+  --surface-effect-56: rgba(0, 0, 0, 0.2);
+  --surface-effect-57: rgba(0, 0, 0, 0.25);
+  --surface-effect-58: rgba(0, 0, 0, 0.5);
+  --surface-effect-59: rgba(255, 255, 255, 0.72);
+  --surface-effect-60: rgba(0, 0, 0, 0.35);
+  --surface-effect-61: rgba(255, 255, 255, 0.82);
+  --surface-effect-62: rgba(0, 0, 0, 0.14);
+}

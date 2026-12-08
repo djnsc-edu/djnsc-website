@@ -1,0 +1,29 @@
+/* ── Header + MainVisual + NewsNoticeSection = 한 화면 ── */
+.above-fold {
+  height: 100vh;        /* 구형 브라우저 폴백 */
+  height: 100dvh;       /* 실제 표시 영역에 정확히 맞춤 (nav가 첫 화면에 삐져나오지 않도록) */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* MainVisual: 남은 공간 채움, NewsNoticeSection: 콘텐츠 자연 높이 */
+.above-fold > .main-visual { flex: 1; min-height: 0; }
+.above-fold > .news-notice { flex: none; }
+
+@media (max-width: 768px) {
+  .above-fold {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .above-fold > .main-visual {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .above-fold > .news-notice {
+    flex: none;
+  }
+}

@@ -1,0 +1,108 @@
+.edu-field {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, var(--border-color) 0%, var(--color-surface) 100%);
+}
+
+.edu-field__inner {
+  width: 100%;
+  max-width: 1400px;
+  padding: var(--section-py) var(--container-px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 52px;
+}
+
+.edu-field__head {
+  text-align: center;
+}
+
+.edu-field__label {
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--color-point);
+  letter-spacing: 0.2em;
+}
+
+.edu-field__title {
+  font-size: var(--font-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-brand);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.edu-field__desc {
+  font-size: var(--font-xs);
+  font-weight: var(--fw-regular);
+  color: var(--color-bg-dark);
+  line-height: 2;
+  margin-top: 26px;
+}
+
+.edu-field__cards {
+  display: flex;
+  gap: 28px;
+  width: 100%;
+}
+
+.edu-card-aos-wrap {
+  flex: 1;
+  display: flex;
+  padding: 0 20px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .edu-field__inner {
+    gap: 36px;
+  }
+
+  .edu-field__title {
+    font-size: var(--font-xl);
+  }
+
+  .edu-field__desc {
+    font-size: 15px;
+    margin-top: 18px;
+  }
+
+  .edu-field__cards {
+    gap: 16px;
+  }
+
+  .edu-card-aos-wrap {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .edu-field {
+    min-height: auto;
+  }
+
+  .edu-field__inner {
+    gap: 28px;
+  }
+
+  .edu-field__title {
+    font-size: var(--font-lg);
+  }
+
+  .edu-field__desc {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .edu-field__cards {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .edu-card-aos-wrap {
+    flex: none;
+    width: 100%;
+  }
+}

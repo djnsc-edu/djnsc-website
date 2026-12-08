@@ -1,0 +1,389 @@
+.login-page {
+  background: var(--color-surface);
+  width: 100%;
+  min-height: 100vh;
+}
+
+html:has(.login-page) {
+  overflow-y: auto;
+  scroll-snap-type: none;
+}
+
+body:has(.login-page) {
+  min-height: 100%;
+  overflow-y: visible;
+}
+
+.login-page__body {
+  display: flex;
+  justify-content: center;
+  padding: 80px 24px 100px;
+}
+
+.login-page__wrap {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ── 타이틀 ── */
+.login-page__title {
+  font-size: 32px;
+  font-weight: var(--fw-bold);
+  color: var(--color-brand);
+  text-align: center;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.login-page__subtitle {
+  font-size: 15px;
+  color: var(--color-text-sub);
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* ── 폼 ── */
+.login-page__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-page__field {
+  margin-bottom: 18px;
+}
+
+.login-page__field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.login-page__label {
+  display: block;
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-brand);
+  margin-bottom: 8px;
+}
+
+.login-page__field-header .login-page__label {
+  margin-bottom: 0;
+}
+
+.login-page__input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: var(--font-sans);
+  color: var(--color-brand);
+  background: var(--color-surface);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.login-page__input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-brand-alpha-01);
+}
+
+.login-page__input::placeholder {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+}
+
+/* ── 비밀번호 토글 ── */
+.login-page__pw-wrap {
+  position: relative;
+}
+
+.login-page__pw-wrap .login-page__input {
+  padding-right: 44px;
+}
+
+.login-page__pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color var(--transition);
+}
+
+.login-page__pw-toggle:hover {
+  color: var(--color-brand);
+}
+
+/* ── 비밀번호 찾기 링크 ── */
+.login-page__forgot {
+  display: block;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+  transition: opacity var(--transition);
+}
+
+.login-page__forgot:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* ── 로그인 유지 체크박스 ── */
+.login-page__remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.login-page__checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── 에러 / 성공 메시지 ── */
+.login-page__popup {
+  position: fixed;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: var(--color-brand);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  padding: 14px 28px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px var(--color-brand-alpha-025);
+  white-space: nowrap;
+  animation: popup-in 0.3s ease, popup-out 0.4s ease 4.6s forwards;
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes popup-out {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+}
+
+.login-page__error {
+  font-size: 13px;
+  color: var(--color-danger);
+  text-align: center;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.login-page__success {
+  font-size: 14px;
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+/* ── 로그인 버튼 ── */
+.login-page__submit {
+  width: 100%;
+  height: 52px;
+  background: var(--color-brand);
+  color: var(--color-surface);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: var(--fw-semibold);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  transition: background var(--transition), opacity var(--transition);
+}
+
+.login-page__submit:hover:not(:disabled) {
+  background: var(--color-accent);
+}
+
+.login-page__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── 간편 로그인 구분선 ── */
+.login-page__divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.login-page__divider::before,
+.login-page__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* ── 소셜 버튼 ── */
+.login-page__social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.login-page__social-btn:only-child {
+  grid-column: 1 / -1;
+}
+
+.login-page__social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background var(--transition), border-color var(--transition);
+  letter-spacing: -0.01em;
+}
+
+.login-page__social-btn:hover:not(:disabled) {
+  background: var(--color-bg);
+  border-color: var(--color-secondary);
+}
+
+.login-page__social-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-page__social-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.login-page__social-icon--apple {
+  font-size: 22px;
+  width: auto;
+  height: auto;
+  color: var(--color-text);
+}
+
+/* ── 회원가입 링크 ── */
+.login-page__signup {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.login-page__signup-link {
+  color: var(--color-accent);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+.login-page__signup-link:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* ── 돌아가기 버튼 ── */
+.login-page__back {
+  display: inline-block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--color-text-sub);
+  padding: 0;
+  margin-top: 20px;
+  font-family: var(--font-sans);
+  transition: color var(--transition);
+}
+
+.login-page__back:hover {
+  color: var(--color-accent);
+}
+
+/* ── 로딩 스피너 ── */
+@keyframes login-spin {
+  to { transform: rotate(360deg); }
+}
+
+.login-page__spinner {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: login-spin 0.75s linear infinite;
+  margin: 40px auto;
+}
+
+/* ── 태블릿 ── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .login-page__body {
+    padding: 72px 24px 90px;
+  }
+
+  .login-page__wrap {
+    max-width: 480px;
+  }
+}
+
+/* ── 모바일 ── */
+@media (max-width: 768px) {
+  .login-page__body {
+    padding: 60px 24px 80px;
+  }
+
+  .login-page__title {
+    font-size: 26px;
+  }
+}

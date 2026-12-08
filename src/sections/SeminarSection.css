@@ -1,0 +1,176 @@
+.seminar {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--section-py) 0 calc(var(--section-py) * 1.5);
+  background: var(--color-bg-subtle);
+}
+
+/* ── 타이틀 영역 ── */
+.seminar__head {
+  max-width: 1400px;
+  margin: 0 auto 60px;
+  padding: 0 var(--container-px);
+  text-align: center;
+}
+
+.seminar__label {
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  color: var(--color-point);
+  letter-spacing: 0.2em;
+}
+
+.seminar__title {
+  font-size: var(--font-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-brand);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.seminar__desc {
+  font-size: var(--font-xs);
+  font-weight: var(--fw-regular);
+  color: var(--color-bg-dark);
+  line-height: 2;
+  margin-top: 26px;
+}
+
+/* ── 슬라이드 래퍼 ── */
+.seminar__slider-wrap {
+  width: 100vw;
+}
+
+.seminar__swiper {
+  width: 100%;
+  padding-bottom: 8px;
+}
+
+/* 카드 너비: 슬라이드당 고정 700px */
+.seminar__slide {
+  width: 700px;
+  padding: 8px 0 56px;
+}
+
+/* ── 카드 ── */
+.seminar__card {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 40px var(--surface-effect-62);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.seminar__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px var(--surface-effect-56);
+}
+
+/* 썸네일 영역 */
+.seminar__card-thumb {
+  height: 360px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.seminar__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 준비 중 카드 */
+.seminar__card-coming {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-secondary);
+  font-size: 15px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+}
+
+/* 텍스트 영역 */
+.seminar__card-body {
+  padding: 22px 16px 26px;
+  background: var(--color-surface);
+}
+
+.seminar__card-title {
+  font-size: var(--font-md);
+  font-weight: var(--fw-bold);
+  color: var(--color-brand);
+  margin-bottom: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seminar__card-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .seminar {
+    min-height: auto;
+    padding: var(--section-py) 0;
+  }
+
+  .seminar__head {
+    margin-bottom: 36px;
+  }
+
+  .seminar__title {
+    font-size: var(--font-lg);
+  }
+
+  .seminar__desc {
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .seminar__slide {
+    width: calc(100vw - 48px);
+  }
+
+  .seminar__card-thumb {
+    height: 200px;
+  }
+
+  .seminar__card-body {
+    padding: 18px 20px 22px;
+  }
+
+  .seminar__card-title {
+    font-size: var(--font-base);
+    margin-bottom: 6px;
+  }
+
+  .seminar__card-desc {
+    font-size: 14px;
+  }
+
+  .seminar__card:hover {
+    transform: none;
+  }
+}

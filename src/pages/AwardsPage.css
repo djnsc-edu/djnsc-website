@@ -1,0 +1,45 @@
+.awards-page {
+  background: var(--color-surface);
+  min-height: 100vh;
+}
+
+/* Disable global scroll-snap on this page so timeline scrolls freely */
+.awards-page ~ html,
+html:has(.awards-page) {
+  scroll-snap-type: none;
+}
+
+.awards-page__timeline-section {
+  width: min(100%, 1400px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 0 100px;
+}
+
+.awards-page__timeline-section > .container {
+  max-width: none;
+  padding: 0 24px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .awards-page__timeline-section {
+    padding: 0 0 80px;
+  }
+}
+
+@media (max-width: 768px) {
+.awards-page__timeline-section {
+    width: 100%;
+    padding: 0 0 72px;
+  }
+
+  .awards-page__timeline-section > .container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .awards-page__timeline-section > .container {
+    padding: 0 14px;
+  }
+}
