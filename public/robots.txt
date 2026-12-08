@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /booking-admin
+
+# Naver
+User-agent: Yeti
+Allow: /
+
+# Daum (Kakao)
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://djnsc.com/sitemap.xml
