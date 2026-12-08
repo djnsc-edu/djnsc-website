@@ -1,25 +1,21 @@
-# 한컴아카데미 Website
+# 도성수학학원 Website
 
 ## 1. 프로젝트 소개
 
-한컴아카데미 웹사이트를 React 기반 SPA로 리뉴얼한 프로젝트입니다.  
+도성수학학원 웹사이트를 React 기반 SPA로 리뉴얼한 프로젝트입니다.  
 기존 사이트는 반응형이 구현되어 있지 않았으며, 이번 리뉴얼을 통해 데스크탑·태블릿·모바일 전 구간 반응형을 새롭게 구현했습니다.  
 메인 슬라이드, 반응형 헤더, 모바일 메뉴, 교육 과정 소개, 공지/뉴스 게시판, 위치 안내, 로그인/회원가입 기능을 포함합니다.
 
 | 항목 | 내용 |
 | --- | --- |
-| 프로젝트명 | 한컴아카데미 Website |
+| 프로젝트명 | 도성수학학원 Website |
 | 프로젝트 유형 | 교육기관 웹사이트 / React SPA |
 | 주요 목적 | 학원 소개, 교육 과정 안내, 사용자 인증, 반응형 UX 구현 |
 | 배포 환경 | Vercel |
 
-## 2. 리뉴얼 전 / 후 비교
+## 2. 화면 미리보기
 
-### 리뉴얼 전 (반응형 미구현)
-
-![리뉴얼 전](src/assets/hancomac.png)
-
-### 리뉴얼 후 (데스크탑 / 태블릿 / 모바일)
+### 데스크탑 / 태블릿 / 모바일
 
 | 데스크탑 | 태블릿 | 모바일 |
 | :---: | :---: | :---: |
@@ -123,15 +119,15 @@ VITE_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
 
 ## 7. 프로젝트 링크
 
-- 배포 링크: [https://hancom-academy.vercel.app/](https://hancom-academy.vercel.app/)
-- GitHub Repository: [https://github.com/cksal3941/hancom-academy](https://github.com/cksal3941/hancom-academy)
+- 배포 링크: [https://djnsc.com/](https://djnsc.com/)
+- GitHub Repository: [https://github.com/djnsc-edu/djnsc-website](https://github.com/djnsc-edu/djnsc-website)
 - Figma 리뉴얼 기획서: [바로가기](https://www.figma.com/design/5G0rH9PZy5opNOfxU1aW8k/%ED%95%9C%EA%B8%80%EA%B3%BC-%EC%BB%B4%ED%93%A8%ED%84%B0-%EB%A6%AC%EB%89%B4%EC%96%BC-%EA%B8%B0%ED%9A%8D%EC%84%9C?node-id=91-241&t=vWFissi8QExe7XZp-1)
 - Figma 와이어프레임: [바로가기](https://www.figma.com/design/5G0rH9PZy5opNOfxU1aW8k/%ED%95%9C%EA%B8%80%EA%B3%BC-%EC%BB%B4%ED%93%A8%ED%84%B0-%EB%A6%AC%EB%89%B4%EC%96%BC-%EA%B8%B0%ED%9A%8D%EC%84%9C?node-id=0-1&t=vWFissi8QExe7XZp-1)
 - Figma 디자인: [바로가기](https://www.figma.com/design/5G0rH9PZy5opNOfxU1aW8k/%ED%95%9C%EA%B8%80%EA%B3%BC-%EC%BB%B4%ED%93%A8%ED%84%B0-%EB%A6%AC%EB%89%B4%EC%96%BC-%EA%B8%B0%ED%9A%8D%EC%84%9C?node-id=351-31&t=vWFissi8QExe7XZp-1)
 
 ## 8. 프로젝트 개요
 
-한컴아카데미 웹사이트는 교육기관의 브랜드 정보, 교육 과정, 설명회, 위치 안내를 한 화면 흐름으로 제공하는 웹사이트입니다.  
+도성수학학원 웹사이트는 교육기관의 브랜드 정보, 교육 과정, 설명회, 위치 안내를 한 화면 흐름으로 제공하는 웹사이트입니다.  
 메인 페이지는 첫 화면에서 메인 비주얼과 공지 영역을 함께 노출하고, 이후 교육 과정과 학원 소개 정보를 순차적으로 탐색할 수 있도록 구성했습니다.
 
 ```text
@@ -258,7 +254,7 @@ await setPersistence(
 ## 14. 프로젝트 구조
 
 ```text
-hancom-academy/
+djnsc-website/
 ├─ public/
 │  ├─ favicon_logo.png
 │  ├─ favicon.svg
@@ -360,6 +356,6 @@ npm run lint
 상업적 사용 또는 재배포 시 프로젝트 소유자의 허가가 필요합니다.
 
 ```text
-Copyright (c) 2026 한컴아카데미 Website
+Copyright (c) 2026 도성수학학원 Website
 All rights reserved.
 ```

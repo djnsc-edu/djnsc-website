@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["http://localhost:5173", "https://hancom-academy.vercel.app"],
+    "origin": ["http://localhost:5173", "https://djnsc.com"],
     "method": ["GET", "POST", "PUT", "DELETE", "HEAD"],
     "maxAgeSeconds": 3600,
     "responseHeader": [

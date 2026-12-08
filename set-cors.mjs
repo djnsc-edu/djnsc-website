@@ -1,11 +1,11 @@
 import { Storage } from '@google-cloud/storage'
 
-const storage = new Storage({ projectId: 'hancom-academy-ccfef' })
-const bucket = storage.bucket('hancom-academy-ccfef.firebasestorage.app')
+const storage = new Storage({ projectId: 'ds-edu-d1cf4' })
+const bucket = storage.bucket('ds-edu-d1cf4.firebasestorage.app')
 
 await bucket.setCorsConfiguration([
   {
-    origin: ['http://localhost:5173', 'https://hancom-academy.vercel.app'],
+    origin: ['http://localhost:5173', 'https://djnsc.com'],
     method: ['GET', 'POST', 'PUT', 'DELETE', 'HEAD'],
     maxAgeSeconds: 3600,
     responseHeader: [

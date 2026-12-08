@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IoChevronUp, IoChevronDown, IoClose } from 'react-icons/io5'
-import logoImg from '../../assets/hancom_logo.png'
+import logoImg from '../../assets/doseong-logo.jpg'
 import mobileMenuData from '../../data/mobileMenuData'
 import './MobileMenu.css'
 
@@ -38,7 +38,7 @@ export default function MobileMenu({ isOpen, onClose }) {
       {/* 상단 헤더 */}
       <div className="mobile-menu__header">
         <Link to="/" className="mobile-menu__logo" onClick={onClose}>
-          <img src={logoImg} alt="한글과 컴퓨터 학원" />
+          <img src={logoImg} alt="도성학원" />
         </Link>
         <button
           type="button"

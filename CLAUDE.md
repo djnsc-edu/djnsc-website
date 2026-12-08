@@ -30,7 +30,7 @@ For `VITE_KAKAO_MAP_APP_KEY`, register `http://localhost:5173` and `http://127.0
 
 ## Architecture
 
-Single-page React 19 app built with Vite 8, written in plain JavaScript (no TypeScript). Korean-language academy (한컴아카데미) website. Uses react-router-dom v7, Swiper v12, Firebase v12, AOS, react-icons, @shadergradient/react (+ three / @react-three/fiber), Cloudinary (image upload), and Kakao Maps SDK (branch map).
+Single-page React 19 app built with Vite 8, written in plain JavaScript (no TypeScript). Korean-language academy (도성수학학원) website. Uses react-router-dom v7, Swiper v12, Firebase v12, AOS, react-icons, @shadergradient/react (+ three / @react-three/fiber), Cloudinary (image upload), and Kakao Maps SDK (branch map).
 
 ### Routing
 
@@ -218,7 +218,7 @@ Has a CSS marquee (`academy-intro__marquee-track`) running vertically in the bac
 
 ### Static assets
 
-- `src/assets/` — images imported directly in JSX (e.g., `hancom_logo.png`, `about-hero-3d.png`, `main_slide*_d.png`, `main_slide*_m.png`)
+- `src/assets/` — images imported directly in JSX (e.g., `doseong-logo.jpg`, `about-hero-3d.png`, `main_slide*_d.png`, `main_slide*_m.png`)
 - `public/images/` — images served by path (referenced in `academyIntroData` and `educationFieldsData`)
 - `public/icons.svg` — SVG sprite; reference symbols with `<use href="/icons.svg#icon-name">`
 - `public/favicon.svg` — site favicon
