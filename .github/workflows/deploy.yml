@@ -1,0 +1,73 @@
+name: Deploy to Google Cloud Run
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: asia-northeast1            # 도쿄 리전 (Cloud Run 도메인 매핑 지원 리전; Artifact Registry는 서울)
+  SERVICE: djnsc-website
+  REPO: djnsc-website                # Artifact Registry 저장소 이름
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cloud-run
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker asia-northeast3-docker.pkg.dev --quiet
+
+      # Vite SPA 를 빌드(VITE_* 공개 설정은 Secrets 에서 build-arg 로 주입)해 nginx 이미지로 패키징
+      - name: Build and push image
+        run: |
+          AR="asia-northeast3-docker.pkg.dev/${PROJECT_ID}/${REPO}"
+          WEB_IMAGE="${AR}/${SERVICE}:${GITHUB_SHA}"
+          docker build \
+            --build-arg VITE_FIREBASE_API_KEY="${{ secrets.VITE_FIREBASE_API_KEY }}" \
+            --build-arg VITE_FIREBASE_AUTH_DOMAIN="${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}" \
+            --build-arg VITE_FIREBASE_PROJECT_ID="${{ secrets.VITE_FIREBASE_PROJECT_ID }}" \
+            --build-arg VITE_FIREBASE_STORAGE_BUCKET="${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}" \
+            --build-arg VITE_FIREBASE_MESSAGING_SENDER_ID="${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}" \
+            --build-arg VITE_FIREBASE_APP_ID="${{ secrets.VITE_FIREBASE_APP_ID }}" \
+            --build-arg VITE_FIREBASE_ENABLE_APPLE="${{ secrets.VITE_FIREBASE_ENABLE_APPLE }}" \
+            --build-arg VITE_ADMIN_EMAILS="${{ secrets.VITE_ADMIN_EMAILS }}" \
+            --build-arg VITE_KAKAO_MAP_APP_KEY="${{ secrets.VITE_KAKAO_MAP_APP_KEY }}" \
+            --build-arg VITE_YOUTUBE_API_KEY="${{ secrets.VITE_YOUTUBE_API_KEY }}" \
+            --build-arg VITE_CLOUDINARY_CLOUD_NAME="${{ secrets.VITE_CLOUDINARY_CLOUD_NAME }}" \
+            --build-arg VITE_CLOUDINARY_UPLOAD_PRESET="${{ secrets.VITE_CLOUDINARY_UPLOAD_PRESET }}" \
+            --build-arg VITE_BOOKING_SCRIPT_URL="${{ secrets.VITE_BOOKING_SCRIPT_URL }}" \
+            -t "$WEB_IMAGE" .
+          docker push "$WEB_IMAGE"
+          echo "WEB_IMAGE=$WEB_IMAGE" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloud Run
+        run: |
+          sed -e "s|WEB_IMAGE_PLACEHOLDER|${WEB_IMAGE}|" \
+              -e "s|COMMIT_SHA_PLACEHOLDER|${GITHUB_SHA}|" \
+              service.yaml > "${RUNNER_TEMP}/service.yaml"
+          gcloud run services replace "${RUNNER_TEMP}/service.yaml" --region "$REGION" --quiet
+          # 공개 접근 허용 (replace 는 IAM을 건드리지 않으므로 매번 보장)
+          gcloud run services add-iam-policy-binding "$SERVICE" --region "$REGION" --quiet \
+            --member allUsers --role roles/run.invoker
+          echo "Deployed: $(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')"
