@@ -4,8 +4,6 @@ import { IoChevronUp, IoChevronDown } from 'react-icons/io5'
 import BrandMark from './BrandMark'
 import brandLogo from '../assets/doseong-logo.jpg'
 import { curriculumLevels } from '../data/curriculum'
-import { useAuth } from '../hooks/useAuth'
-import { logout } from '../services/authService'
 import './Header.css'
 
 const MENU_WIDTH = 150
@@ -21,7 +19,6 @@ const navItems = [
 
 export default function Header() {
   const location = useLocation()
-  const { user, loading: authLoading } = useAuth()
   const isAuthPage = ['/login', '/signup'].includes(location.pathname)
   const isHomePage = location.pathname === '/'
   const isSubPage  = !isHomePage && !isAuthPage
@@ -35,7 +32,6 @@ export default function Header() {
     return toView || curView ? toView === curView : true
   }
   const [isTop, setIsTop] = useState(true)
-  const [isHidden, setIsHidden] = useState(false)
   const [slideTheme, setSlideTheme] = useState(() => window.__slideTheme || 'light')
   const [activeMenu, setActiveMenu] = useState(null)
 
@@ -49,8 +45,6 @@ export default function Header() {
 
   const headerRef = useRef(null)
   const navItemRefs = useRef([])
-  // 스크롤로 드롭다운을 닫은 뒤, 실제로 마우스를 움직이기 전까지 hover 재오픈 억제
-  const suppressHoverRef = useRef(false)
 
   const updateDropdownPosition = () => {
     const firstNavItem = navItemRefs.current[0]
@@ -72,7 +66,6 @@ export default function Header() {
   }
 
   const handleNavEnter = (index) => {
-    if (suppressHoverRef.current) return
     updateDropdownPosition()
     setActiveMenu(index)
     updateIndicator(index)
@@ -84,46 +77,11 @@ export default function Header() {
     window.dispatchEvent(new CustomEvent('header-dropdown', { detail: { open: false } }))
   }
 
-  const handleLogout = async () => {
-    await logout()
-    setIsMobileMenuOpen(false)
-  }
-
   useEffect(() => {
-    let lastY = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      setIsTop(y === 0)
-      // 아래로 스크롤하면 헤더 숨김, 위로 스크롤하면 다시 표시 (상단 근처에서는 항상 표시)
-      if (y <= 80) {
-        setIsHidden(false)
-      } else if (y > lastY + 6) {
-        setIsHidden(true)
-        // 아래로 스크롤하면 열려 있던 드롭다운을 닫아 헤더가 함께 사라지도록 함.
-        // 마우스가 드롭다운 위에 있어도 재오픈되지 않게 hover를 억제 (실제로 마우스를 움직이면 해제)
-        setActiveMenu(prev => {
-          if (prev !== null) {
-            suppressHoverRef.current = true
-            window.dispatchEvent(new CustomEvent('header-dropdown', { detail: { open: false } }))
-          }
-          return null
-        })
-      } else if (y < lastY - 6) {
-        setIsHidden(false)
-      }
-      lastY = y
-    }
+    const onScroll = () => setIsTop(window.scrollY === 0)
     onScroll()
-    // 마우스를 실제로 움직이면 hover 억제 해제 (스크롤로 닫은 메뉴를 다시 열 수 있도록)
-    const onMouseMove = () => {
-      if (suppressHoverRef.current) suppressHoverRef.current = false
-    }
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('mousemove', onMouseMove)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -175,7 +133,6 @@ export default function Header() {
                   : `header--top header--slide-${slideTheme}`)),
         isOpen ? 'header--open' : '',
         isMobileMenuOpen ? 'header--mobile-open' : '',
-        isHidden && !isOpen && !isMobileMenuOpen ? 'header--hidden' : '',
       ].filter(Boolean).join(' ')}
       onMouseLeave={handleHeaderLeave}
     >
@@ -217,24 +174,7 @@ export default function Header() {
 
         <div className="header__actions">
           <a href="https://class.djnsc.com" target="_blank" rel="noopener noreferrer" className="header__button header__button--outline">온라인 클래스</a>
-          <Link to="/consultation" className="header__button header__button--outline">상담예약</Link>
-
-          {!authLoading && (
-            user ? (
-              <button
-                type="button"
-                className="header__button header__button--primary"
-                onClick={handleLogout}
-                title={`${user.displayName || user.email || '회원'} 계정 로그아웃`}
-              >
-                로그아웃
-              </button>
-            ) : (
-              <Link to="/login" className="header__button header__button--primary">
-                로그인
-              </Link>
-            )
-          )}
+          <Link to="/consultation" className="header__button header__button--primary">상담예약</Link>
         </div>
 
         <button
@@ -343,25 +283,6 @@ export default function Header() {
           </div>
 
           <div className="header__mobile-bottom">
-            {!authLoading && (
-              user ? (
-                <button
-                  type="button"
-                  className="header__mobile-bottom-link"
-                  onClick={handleLogout}
-                >
-                  {user.displayName ? `${user.displayName}님 로그아웃` : '로그아웃'}
-                </button>
-              ) : (
-                <Link
-                  to="/login"
-                  className="header__mobile-bottom-link"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  로그인
-                </Link>
-              )
-            )}
             <a href="https://class.djnsc.com" className="header__mobile-bottom-link" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>온라인 클래스</a>
             <Link to="/consultation" className="header__mobile-bottom-link" onClick={() => setIsMobileMenuOpen(false)}>상담예약</Link>
           </div>
