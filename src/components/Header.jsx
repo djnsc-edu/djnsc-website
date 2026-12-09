@@ -35,6 +35,7 @@ export default function Header() {
     return toView || curView ? toView === curView : true
   }
   const [isTop, setIsTop] = useState(true)
+  const [isHidden, setIsHidden] = useState(false)
   const [slideTheme, setSlideTheme] = useState(() => window.__slideTheme || 'light')
   const [activeMenu, setActiveMenu] = useState(null)
 
@@ -48,6 +49,8 @@ export default function Header() {
 
   const headerRef = useRef(null)
   const navItemRefs = useRef([])
+  // 스크롤로 드롭다운을 닫은 뒤, 실제로 마우스를 움직이기 전까지 hover 재오픈 억제
+  const suppressHoverRef = useRef(false)
 
   const updateDropdownPosition = () => {
     const firstNavItem = navItemRefs.current[0]
@@ -69,6 +72,7 @@ export default function Header() {
   }
 
   const handleNavEnter = (index) => {
+    if (suppressHoverRef.current) return
     updateDropdownPosition()
     setActiveMenu(index)
     updateIndicator(index)
@@ -86,10 +90,40 @@ export default function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setIsTop(window.scrollY === 0)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setIsTop(y === 0)
+      // 아래로 스크롤하면 헤더 숨김, 위로 스크롤하면 다시 표시 (상단 근처에서는 항상 표시)
+      if (y <= 80) {
+        setIsHidden(false)
+      } else if (y > lastY + 6) {
+        setIsHidden(true)
+        // 아래로 스크롤하면 열려 있던 드롭다운을 닫아 헤더가 함께 사라지도록 함.
+        // 마우스가 드롭다운 위에 있어도 재오픈되지 않게 hover를 억제 (실제로 마우스를 움직이면 해제)
+        setActiveMenu(prev => {
+          if (prev !== null) {
+            suppressHoverRef.current = true
+            window.dispatchEvent(new CustomEvent('header-dropdown', { detail: { open: false } }))
+          }
+          return null
+        })
+      } else if (y < lastY - 6) {
+        setIsHidden(false)
+      }
+      lastY = y
+    }
     onScroll()
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    // 마우스를 실제로 움직이면 hover 억제 해제 (스크롤로 닫은 메뉴를 다시 열 수 있도록)
+    const onMouseMove = () => {
+      if (suppressHoverRef.current) suppressHoverRef.current = false
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('mousemove', onMouseMove)
+    }
   }, [])
 
   useEffect(() => {
@@ -141,6 +175,7 @@ export default function Header() {
                   : `header--top header--slide-${slideTheme}`)),
         isOpen ? 'header--open' : '',
         isMobileMenuOpen ? 'header--mobile-open' : '',
+        isHidden && !isOpen && !isMobileMenuOpen ? 'header--hidden' : '',
       ].filter(Boolean).join(' ')}
       onMouseLeave={handleHeaderLeave}
     >
