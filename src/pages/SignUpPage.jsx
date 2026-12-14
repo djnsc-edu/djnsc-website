@@ -4,7 +4,7 @@ import { IoEyeOutline, IoEyeOffOutline } from 'react-icons/io5'
 import { signUpWithEmail } from '../services/authService'
 import { useAuth } from '../hooks/useAuth'
 import { getFirebaseErrorMessage } from '../utils/firebaseErrorMessage'
-import { academyConfig } from '../data/academyConfig'
+import { academyConfig, consultationKakaoUrl } from '../data/academyConfig'
 import './LoginPage.css'
 
 export default function SignUpPage() {
@@ -32,7 +32,7 @@ export default function SignUpPage() {
             <h1 className="login-page__title">회원가입 안내</h1>
             <p className="login-page__subtitle">현재 신규 회원가입을 준비하고 있습니다.</p>
             <p className="login-page__subtitle">수업 상담에는 회원가입이 필요하지 않습니다.</p>
-            <Link to="/consultation" className="consultation-action">상담 안내 보기</Link>
+            <a href={consultationKakaoUrl} className="consultation-action" target="_blank" rel="noopener noreferrer">상담 안내 보기</a>
             <Link to="/login" className="consultation-course-link">기존 회원 로그인</Link>
           </div>
         </div>

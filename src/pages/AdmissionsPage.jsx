@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { FiSearch, FiBookOpen, FiGitBranch, FiHome } from 'react-icons/fi'
 import SubPageHero from '../components/common/SubPageHero'
+import { consultationKakaoUrl } from '../data/academyConfig'
 import './CurriculumPage.css'
 
 const heroTabs = [
   { label: '입학 대상·절차', to: '/admissions', active: true },
-  { label: '상담예약', to: '/consultation' },
+  { label: '상담예약', to: consultationKakaoUrl, external: true },
 ]
 
 export default function AdmissionsPage() {
@@ -33,7 +34,7 @@ export default function AdmissionsPage() {
         <ol className="cp-flow">
           {[{ icon: FiBookOpen, title: '상담 문의' }, { icon: FiSearch, title: '입학 테스트' }, { icon: FiGitBranch, title: '반 배치 안내' }].map(({ icon: Icon, title }, index) => <li key={title}><span className="cp-icon"><Icon aria-hidden="true" /></span><span className="cp-step-label">0{index + 1}</span><h3>{title}</h3></li>)}
         </ol>
-        <div className="cp-admission-action"><Link className="ds-button" to="/consultation">상담예약 →</Link></div>
+        <div className="cp-admission-action"><a className="ds-button" href={consultationKakaoUrl} target="_blank" rel="noopener noreferrer">상담예약 →</a></div>
       </section>
     </div></div>
   </div>

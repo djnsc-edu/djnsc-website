@@ -4,6 +4,7 @@ import { IoChevronUp, IoChevronDown } from 'react-icons/io5'
 import BrandMark from './BrandMark'
 import brandLogo from '../assets/doseong-logo.jpg'
 import { curriculumLevels } from '../data/curriculum'
+import { consultationKakaoUrl } from '../data/academyConfig'
 import './Header.css'
 
 const MENU_WIDTH = 150
@@ -11,7 +12,7 @@ const MENU_WIDTH = 150
 const navItems = [
  { label: '학원소개', to: '/about', submenu: [{label:'도성학원 소개',to:'/about/intro'},{label:'강사진 소개',to:'/about/teachers'},{label:'수상 실적',to:'/about/awards'},{label:'오시는 길',to:'/about/location'}] },
  { label: '교육과정', to: '/courses', submenu: curriculumLevels.map(page => ({ label: page.label, to: page.path })) },
- { label: '입학 안내', to: '/admissions', submenu: [{ label: '입학 대상·절차', to: '/admissions' }, { label: '상담예약', to: '/consultation' }] },
+ { label: '입학 안내', to: '/admissions', submenu: [{ label: '입학 대상·절차', to: '/admissions' }, { label: '상담예약', href: consultationKakaoUrl, external: true }] },
  { label: '공지 및 소식', to: '/notice', submenu: [{label:'공지사항',to:'/notice/announcement'},{label:'개강 소식',to:'/notice/start'},{label:'학원 소식',to:'/notice/news'}] },
  { label: '교육설명회', to: '/orientation', submenu: [{label:'설명회 영상',to:'/orientation'}] },
 ]
@@ -123,14 +124,12 @@ export default function Header() {
       ref={headerRef}
       className={[
         'header',
-        isSubPage ? 'header--absolute' : isAuthPage ? 'header--auth' : '',
-        isSubPage
-          ? 'header--top header--slide-light'
-          : (isAuthPage
-              ? ''
-              : (isOpen || !isTop
-                  ? 'header--scrolled'
-                  : `header--top header--slide-${slideTheme}`)),
+        isAuthPage ? 'header--auth' : '',
+        isAuthPage
+          ? ''
+          : (isOpen || !isTop
+              ? 'header--scrolled'
+              : `header--top header--slide-${isSubPage ? 'light' : slideTheme}`),
         isOpen ? 'header--open' : '',
         isMobileMenuOpen ? 'header--mobile-open' : '',
       ].filter(Boolean).join(' ')}
@@ -174,7 +173,7 @@ export default function Header() {
 
         <div className="header__actions">
           <a href="https://class.djnsc.com" target="_blank" rel="noopener noreferrer" className="header__button header__button--outline">온라인 클래스</a>
-          <Link to="/consultation" className="header__button header__button--primary">상담예약</Link>
+          <a href={consultationKakaoUrl} target="_blank" rel="noopener noreferrer" className="header__button header__button--primary">상담예약</a>
         </div>
 
         <button
@@ -284,7 +283,7 @@ export default function Header() {
 
           <div className="header__mobile-bottom">
             <a href="https://class.djnsc.com" className="header__mobile-bottom-link" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>온라인 클래스</a>
-            <Link to="/consultation" className="header__mobile-bottom-link" onClick={() => setIsMobileMenuOpen(false)}>상담예약</Link>
+            <a href={consultationKakaoUrl} className="header__mobile-bottom-link" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>상담예약</a>
           </div>
         </nav>
       )}

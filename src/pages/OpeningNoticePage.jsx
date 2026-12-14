@@ -106,25 +106,37 @@ export default function OpeningNoticePage() {
               <span className="notice-board__views">조회수</span>
               <span className="notice-board__date">등록일</span>
             </div>
-            {pagedData.map((item, index) => (
-              <Link
-                key={item.id}
-                to={item.path}
-                className="notice-board__row"
-                role="row"
-              >
-                <span className="notice-board__no">
-                  {filteredData.length - (currentPage - 1) * PAGE_SIZE - index}
-                </span>
-                <span className="notice-board__category">{item.category}</span>
-                <span className="notice-board__title">{item.title}</span>
-                <span className="notice-board__author">{item.author}</span>
-                <span className="notice-board__views">{item.views}</span>
-                <time className="notice-board__date" dateTime={item.date}>
-                  {item.date}
-                </time>
-              </Link>
-            ))}
+            {pagedData.map((item, index) => {
+              const no = filteredData.length - (currentPage - 1) * PAGE_SIZE - index
+              const cells = (
+                <>
+                  <span className="notice-board__no">{no}</span>
+                  <span className="notice-board__category">{item.category}</span>
+                  <span className="notice-board__title">{item.title}</span>
+                  <span className="notice-board__author">{item.author}</span>
+                  <span className="notice-board__views">{item.views}</span>
+                  <time className="notice-board__date" dateTime={item.date}>
+                    {item.date}
+                  </time>
+                </>
+              )
+              return item.external ? (
+                <a
+                  key={item.id}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="notice-board__row"
+                  role="row"
+                >
+                  {cells}
+                </a>
+              ) : (
+                <Link key={item.id} to={item.path} className="notice-board__row" role="row">
+                  {cells}
+                </Link>
+              )
+            })}
 
             {loadStatus === 'ready' && filteredData.length === 0 && (
               <p className="notice-board__empty">검색 결과가 없습니다.</p>

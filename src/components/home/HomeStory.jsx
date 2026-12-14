@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FiArrowRight, FiArrowDown, FiCheckCircle, FiRefreshCw, FiSearch, FiBookOpen, FiEdit3, FiTarget, FiGitBranch, FiAward, FiTrendingUp, FiLayers, FiMapPin, FiClock, FiCheckSquare } from 'react-icons/fi'
 import TrackInfographicAntv from './TrackInfographicAntv'
+import { consultationKakaoUrl } from '../../data/academyConfig'
 
 export function StoryIcon({ icon: Icon }) { return <span className="story-icon"><Icon aria-hidden="true" /></span> }
 function Heading({ label, title, children }) { return <header className="story-heading"><p className="story-label">{label}</p><h2>{title}</h2>{children && <p>{children}</p>}</header> }
@@ -95,5 +96,5 @@ export function StudySpace() {
 }
 
 export function VisitAndReserve() {
-  return <section className="story-section story-visit"><div className="story-inner"><div><p className="story-label">도성학원에서 만나요</p><h2>우리 아이의 수학,<br />다음 방향을 함께 찾습니다.</h2><p>상담은 사전 예약제로 진행됩니다.</p><Link className="story-button" to="/consultation">상담예약<FiArrowRight aria-hidden="true" /></Link></div><div className="visit-address"><StoryIcon icon={FiMapPin} /><h3>서울 서초구 서초중앙로33길 7</h3><p>반포동 50-5</p><More to="/admissions">입학 절차 살펴보기</More></div></div></section>
+  return <section className="story-section story-visit"><div className="story-inner"><div><p className="story-label">도성학원에서 만나요</p><h2>우리 아이의 수학,<br />다음 방향을 함께 찾습니다.</h2><p>상담은 카카오톡 채널 채팅으로 안내해 드립니다.</p><a className="story-button" href={consultationKakaoUrl} target="_blank" rel="noopener noreferrer">상담예약<FiArrowRight aria-hidden="true" /></a></div><div className="visit-address"><StoryIcon icon={FiMapPin} /><h3>서울 서초구 서초중앙로33길 7</h3><p>반포동 50-5</p><More to="/admissions">입학 절차 살펴보기</More></div></div></section>
 }

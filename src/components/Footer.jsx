@@ -23,7 +23,11 @@ export default function Footer() {
             <ul className="footer__nav-list">
               {footerNavItems.map(item => (
                 <li key={item.id} className="footer__nav-item">
-                  <Link to={item.path} className="footer__nav-link">{item.label}</Link>
+                  {item.external ? (
+                    <a href={item.path} className="footer__nav-link" target="_blank" rel="noopener noreferrer">{item.label}</a>
+                  ) : (
+                    <Link to={item.path} className="footer__nav-link">{item.label}</Link>
+                  )}
                 </li>
               ))}
             </ul>

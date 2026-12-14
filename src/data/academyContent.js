@@ -9,7 +9,3 @@ export const directors = [
   { name: '구본수', role: '원장', education: 'KAIST 수리과학과', areas: ['최상위 수학·심화 학습', '대입·수리논술', '중·고등 수학 개념', '자체 수학 교재 연구·제작'] },
 ]
 export const pathway = ['영재·사고력·기초 심화', '수학경시·정보올림피아드', '영재고·과학고 입시', '고등 수학·과학 심화', '대입·수능·수리논술']
-export function consultationPath(pathname) {
-  const course = courses.find(item => pathname === `/courses/${item.id}`)
-  return course ? `/consultation?course=${course.id}` : '/consultation'
-}

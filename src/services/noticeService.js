@@ -13,6 +13,7 @@ import {
 } from 'firebase/firestore'
 import { db, isFirebaseConfigured } from '../firebase/firebase'
 import { uploadImages } from './cloudinaryService'
+import openingNewsData from '../data/openingNewsData'
 
 const COL = 'notices'
 const OPENING_COL = 'opening-notices'
@@ -83,8 +84,10 @@ export async function addOpeningNotice({ title, content, imageFiles = [] }) {
   return ref.id
 }
 
+// 개강소식 목록: Firestore 글과 블로그에서 가져온 정적 목록(openingNewsData)을 병합해 최신순으로 반환.
+// Firebase 미설정 시에는 정적 목록만 반환한다.
 export async function fetchOpeningNotices() {
-  if (!isFirebaseConfigured || !db) throw new Error('게시판 연결을 준비 중입니다.')
+  if (!isFirebaseConfigured || !db) return [...openingNewsData]
 
   try {
     const q = query(collection(db, OPENING_COL), orderBy('createdAt', 'desc'))
@@ -96,13 +99,18 @@ export async function fetchOpeningNotices() {
       path: `/notice/start/${d.id}`,
     }))
 
-    return firestoreItems
+    return [...firestoreItems, ...openingNewsData].sort((a, b) =>
+      a.date < b.date ? 1 : a.date > b.date ? -1 : 0,
+    )
   } catch {
-    throw new Error('게시판 연결을 준비 중입니다.')
+    return [...openingNewsData]
   }
 }
 
 export async function fetchOpeningNoticeById(id) {
+  // 블로그에서 가져온 정적 개강소식은 본문(content)·이미지를 로컬에서 바로 제공한다.
+  const staticItem = openingNewsData.find((item) => item.id === id)
+  if (staticItem) return staticItem
 
   if (!isFirebaseConfigured || !db) return null
 

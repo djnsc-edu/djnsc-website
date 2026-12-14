@@ -14,14 +14,26 @@ export default function SubPageHero({ eyebrow, title, tabs }) {
             style={{ '--tab-count': tabs.length }}
           >
             {tabs.map((tab) => (
-              <Link
-                key={tab.to}
-                to={tab.to}
-                className={`subpage-hero__tab${tab.active ? ' subpage-hero__tab--active' : ''}`}
-                aria-current={tab.active ? 'page' : undefined}
-              >
-                {tab.label}
-              </Link>
+              tab.external ? (
+                <a
+                  key={tab.to}
+                  href={tab.to}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`subpage-hero__tab${tab.active ? ' subpage-hero__tab--active' : ''}`}
+                >
+                  {tab.label}
+                </a>
+              ) : (
+                <Link
+                  key={tab.to}
+                  to={tab.to}
+                  className={`subpage-hero__tab${tab.active ? ' subpage-hero__tab--active' : ''}`}
+                  aria-current={tab.active ? 'page' : undefined}
+                >
+                  {tab.label}
+                </Link>
+              )
             ))}
           </nav>
         )}

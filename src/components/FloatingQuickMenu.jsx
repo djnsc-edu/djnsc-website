@@ -12,7 +12,9 @@ import { SiNaver } from 'react-icons/si'
 import quickMenuData from '../data/quickMenuData'
 import { getChatbotReply } from '../data/chatbotKnowledge'
 import './FloatingQuickMenu.css'
-import { consultationPath } from '../data/academyContent'
+import { consultationKakaoUrl } from '../data/academyConfig'
+
+const isExternalLink = (href) => /^https?:\/\//.test(href)
 
 const ICONS = {
   phone: <BsTelephoneFill />,
@@ -228,7 +230,9 @@ export default function FloatingQuickMenu({ mobileOnly = false }) {
                   ].join(' ')}
                 >
                   {message.text}
-                  {message.link && <Link className="chatbot-message__link" to={message.link.href} onClick={() => setChatOpen(false)}>{message.link.label} →</Link>}
+                  {message.link && (isExternalLink(message.link.href)
+                    ? <a className="chatbot-message__link" href={message.link.href} target="_blank" rel="noopener noreferrer" onClick={() => setChatOpen(false)}>{message.link.label} →</a>
+                    : <Link className="chatbot-message__link" to={message.link.href} onClick={() => setChatOpen(false)}>{message.link.label} →</Link>)}
                 </p>
               ))}
             </div>
@@ -246,7 +250,7 @@ export default function FloatingQuickMenu({ mobileOnly = false }) {
             </div>
 
             <div className="chatbot-panel__quick">
-              <Link to={consultationPath(pathname)} onClick={() => setChatOpen(false)}><BsTelephoneFill />상담예약</Link><Link to="/courses" onClick={() => setChatOpen(false)}>교육과정</Link>
+              <a href={consultationKakaoUrl} target="_blank" rel="noopener noreferrer" onClick={() => setChatOpen(false)}><BsTelephoneFill />상담예약</a><Link to="/courses" onClick={() => setChatOpen(false)}>교육과정</Link>
             </div>
 
             <form className="chatbot-panel__form" onSubmit={handleChatSubmit}>

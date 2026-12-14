@@ -15,7 +15,7 @@ export const academyConfig = {
   consultation: {
     phone: '',
     hours: '',
-    kakaoUrl: '',
+    kakaoUrl: 'http://pf.kakao.com/_xfETmX/chat',
   },
   allowRegistration: true,
 }
@@ -23,3 +23,6 @@ export const academyConfig = {
 export const consultationPhoneHref = academyConfig.consultation.phone
   ? `tel:${academyConfig.consultation.phone.replace(/[^+0-9]/g, '')}`
   : null
+
+// 상담은 카카오톡 채널 채팅으로 안내합니다. 사이트 전역의 '상담예약' 링크가 이 주소를 사용합니다.
+export const consultationKakaoUrl = academyConfig.consultation.kakaoUrl

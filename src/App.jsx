@@ -7,6 +7,9 @@ import Footer from './components/Footer'
 import FloatingQuickMenu from './components/FloatingQuickMenu'
 import TopButton from './components/TopButton'
 import PageMetadata from './components/PageMetadata'
+// .consultation-action / .consultation-course-link 등 공유 유틸 클래스를 전역 로드
+// (이전엔 ConsultationPage가 eager import 했으나 페이지 제거로 전역 로더가 필요)
+import './pages/ConsultationPage.css'
 
 export default function App() {
   const location = useLocation()

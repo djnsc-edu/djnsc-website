@@ -83,6 +83,8 @@ export default function NoticeImages({ images }) {
             src={url}
             alt=""
             className="notice-detail__img"
+            loading="lazy"
+            referrerPolicy="no-referrer"
             onClick={() => openLightbox(url)}
           />
         ))}
@@ -103,6 +105,7 @@ export default function NoticeImages({ images }) {
             src={lightbox}
             alt=""
             className="notice-lightbox__img"
+            referrerPolicy="no-referrer"
             draggable={false}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,

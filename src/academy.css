@@ -68,7 +68,8 @@
 .teacher-card__photo--pending { display: flex; align-items: center; justify-content: center; background: var(--color-bg); color: var(--color-brand); font-size: 36px; }
 .teacher-card__overlay[hidden] { display: none; }
 .about-intro__portrait > .brand-mark { min-height: 260px; justify-content: center; width: 100%; background: var(--color-bg); }
-.about-intro__portrait .brand-mark img { width: 130px; }
+/* 학원소개 초상: 헤더와 동일한 로고(흰색 원본)를 같은 색 필터로 어둡게 반전해 표시 */
+.about-intro__portrait .brand-mark img { width: 240px; height: auto; object-fit: contain; filter: brightness(0) saturate(100%) invert(10%) sepia(78%) saturate(5000%) hue-rotate(338deg) brightness(68%) contrast(112%); }
 /* 카드 양옆 오버레이 화살표 — 원/그림자 없는 큰 민짜 셰브론 */
 .seminar__slider-wrap { position: relative; }
 .seminar__controls { position: absolute; top: 0; height: 100%; width: 100vw; left: 50%; transform: translateX(-50%); margin: 0; padding: 0; pointer-events: none; z-index: 10; }

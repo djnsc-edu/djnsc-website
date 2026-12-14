@@ -27,7 +27,6 @@ const NewsWritePage = lazy(() => import('./pages/NewsWritePage'))
 const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage'))
 const NewsEditPage = lazy(() => import('./pages/NewsEditPage'))
 const AdminRoute = lazy(() => import('./components/auth/RouteGuards').then(module => ({ default: module.AdminRoute })))
-import ConsultationPage from './pages/ConsultationPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 const LoginPage = lazy(() => import('./pages/LoginPage'))
@@ -66,7 +65,7 @@ const router = createBrowserRouter([
       { path: 'courses/international', element: <Navigate to="/courses" replace /> },
       { path: 'courses/college', element: <Navigate to="/courses?view=medical" replace /> },
       { path: 'orientation', element: <SeminarSection standalone /> },
-      { path: 'online-class', element: <Navigate to="/consultation" replace /> },
+      { path: 'online-class', element: <Navigate to="/admissions" replace /> },
       { path: 'courses/:courseId', element: <AcademyCoursePage /> },
       { path: 'opening-news', element: <Navigate to="/notice/start" replace /> },
       { path: 'opening-news/*', element: <ComingSoonPage /> },
@@ -107,7 +106,6 @@ const router = createBrowserRouter([
         path: 'news/:newsId/edit',
         element: <AdminRoute fallback="/news"><NewsEditPage /></AdminRoute>,
       },
-      { path: 'consultation', element: <ConsultationPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

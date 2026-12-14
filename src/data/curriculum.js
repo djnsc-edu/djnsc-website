@@ -67,6 +67,7 @@ export const curriculumLevels = [
   { id: 'elementary', path: '/courses', label: '초등부', title: '초등부', description: '초등 과정 교육과정 안내입니다.' },
   { id: 'middle', path: '/courses?view=middle', label: '중등부', title: '중등부', description: '중등 과정 교육과정 안내입니다.' },
   { id: 'high', path: '/courses?view=high', label: '고등부', title: '고등부', description: '고등 과정 교육과정 안내입니다.' },
+  { id: 'us-math', path: '/courses?view=us-math', label: '미국수학', title: '미국수학', description: '미국수학 교육과정 안내입니다.' },
 ]
 
 export const curriculumPages = [
